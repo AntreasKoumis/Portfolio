@@ -1,66 +1,86 @@
-﻿
-using System.Globalization;
-using System.Xml.Linq;
-using Piracy;
+﻿using System.Drawing;
+using System.Formats.Asn1;
+using System.Xml;
 
-public class Program
+public class Calculation
 {
-    private static void Main(string[] args)
+
+    static void Main(string[] args)
     {
-        Random rand = new Random();
-
-        Ship Titanic = new Ship("Titanic", rand.Next(20, 100), rand.Next(1, 15));
-        Ship Titanic2 = new Ship("Titanic2", rand.Next(20, 100), rand.Next(1, 15));
-        Ship Sturmwächter = new Ship("Sturmwaechter", rand.Next(30, 100), rand.Next(1, 25));
-        Ship Meerestiefe = new Ship("Meerestife", rand.Next(5, 25), rand.Next(1, 7));
-        Ship Nordstern = new Ship("Nordstern", rand.Next(2, 50), rand.Next(1, 5));
-        Ship Wellenbrecher = new Ship("Wellenbrecher", rand.Next(10, 55), rand.Next(1, 9));
-        Ship OzeanPerle = new Ship("OzeanPerle", rand.Next(20, 75), rand.Next(2, 10));
-
-        List<Ship> ships = new List<Ship>()
+        while (true)
         {
-            Titanic,
-            Sturmwächter,
-            Meerestiefe,
-            Nordstern,
-            Wellenbrecher,
-            OzeanPerle,
-            Titanic2
-        };
+            int ende = 0;
 
-        PrintShips();
+            Console.WriteLine(" Which Area do u want to be calculated? Circle, Triangle or Rectangle ");
+            string antwort = Console.ReadLine();
 
-        void PrintShips()
-        {
-            while (true)
+            while (antwort == "")
             {
-                foreach (Ship ship in ships) 
-                {
-                    Console.WriteLine(ship.Name + "\n"); 
-                }
+                Console.WriteLine("Which Area do u want to be calculated? Circle, Triangle or Rectangle?");
+                antwort = Console.ReadLine();
+                break;
 
-                Console.WriteLine("Which one do u want to Loot? Just enter the name... ");
-                string userInput = Console.ReadLine();
+            }
 
-                if (userInput == "no")
+            if (antwort.Length == 6 && antwort.Contains("C") || antwort.Length == 6 && antwort.Contains("c"))
+            {
+                Console.WriteLine("Whats ur radius?");
+                string radius = Console.ReadLine();
+
+                double r = Convert.ToDouble(radius);
+                var area = Math.PI * (r * r);
+
+                Console.WriteLine($"Ur area is {(area)}" + "m²");
+                ende++;
+            }
+
+            else if (antwort.Length == 8 && antwort.Contains("T") || antwort.Length == 8 && antwort.Contains("t"))
+            {
+                Console.WriteLine("Whats ur x?"); // Grundseite
+                string X = Console.ReadLine();
+
+                Console.WriteLine("Whats ur hight?");
+                string H = Console.ReadLine();
+
+                var x = Convert.ToDouble(X);
+                var h = Convert.ToDouble(H);
+
+                double area = (0.5 * x) * h;
+
+                Console.WriteLine($"Ur area is {(area)}" + "m²");
+                ende++;
+            }
+
+            else if (antwort.Length == 9 && antwort.Contains("R") || antwort.Length == 9 && antwort.Contains("r"))
+            {
+                Console.WriteLine("Whats ur a?");
+                string A = Console.ReadLine();
+
+                Console.WriteLine("Whats ur b");
+                string B = Console.ReadLine();
+
+                var a = Convert.ToDouble(A);
+                var b = Convert.ToDouble(B);
+
+                var area = a * b;
+
+                Console.WriteLine($"Ur area is {(area)}" + "m² ");
+                ende++;
+            }
+
+            if (ende > 0)
+            {
+                Console.WriteLine("Do u want to calculate another area?");
+                antwort = Console.ReadLine();
+
+                if (antwort == "no")
                 {
                     break;
-                }
-
-                if (userInput == "")
-                {
-                    break;
-                }
-
-                var result = ships.Where(s => s.Name == userInput).ToList();
-
-                foreach (var s in result) 
-                {
-                    Console.WriteLine($"ShipsName: {s.Name}| " + $"ShipsWeight: {s.IsWorthIt()} \n");
                 }
 
             }
 
         }
     }
+
 }
