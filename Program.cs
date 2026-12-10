@@ -1,82 +1,65 @@
 ﻿
-using System.Collections.Concurrent;
-using System.Runtime.CompilerServices;
-using SpilezeugHersteller;
+using System.Globalization;
+using System.Xml.Linq;
+using Piracy;
 
 public class Program
 {
-    public static void Main(string[] args)
+    private static void Main(string[] args)
     {
-        SpielzeugOhneSound BabyYoda = new SpielzeugOhneSound("BabyYoda", 20, "Green", string.Empty, "Disney") { };
-        SpielzeugMitSound LaserSchwert = new SpielzeugMitSound("Laserschwert", 80, string.Empty, string.Empty, "Zmmmmbbbhhhh", "Toyserus");
-        SpielzeugOhneSound Todesstern = new SpielzeugOhneSound("Todesstern", 5, string.Empty, "Weich", "Toyserus");
-        SpielzeugMitSound ObiVanKenobi = new SpielzeugMitSound("Figur-Obi-Van-Kenobi", 160, string.Empty, string.Empty, "Hello theres!", "Toyserus");
+        Random rand = new Random();
 
-        List<SpielzeugOhneSound> Spielzeuge = new List<SpielzeugOhneSound>()
+        Ship Titanic = new Ship("Titanic", rand.Next(20, 100), rand.Next(1, 15));
+        Ship Titanic2 = new Ship("Titanic2", rand.Next(20, 100), rand.Next(1, 15));
+        Ship Sturmwächter = new Ship("Sturmwaechter", rand.Next(30, 100), rand.Next(1, 25));
+        Ship Meerestiefe = new Ship("Meerestife", rand.Next(5, 25), rand.Next(1, 7));
+        Ship Nordstern = new Ship("Nordstern", rand.Next(2, 50), rand.Next(1, 5));
+        Ship Wellenbrecher = new Ship("Wellenbrecher", rand.Next(10, 55), rand.Next(1, 9));
+        Ship OzeanPerle = new Ship("OzeanPerle", rand.Next(20, 75), rand.Next(2, 10));
+
+        List<Ship> ships = new List<Ship>()
         {
-            BabyYoda,
-            LaserSchwert,
-            Todesstern,
-            ObiVanKenobi,
+            Titanic,
+            Sturmwächter,
+            Meerestiefe,
+            Nordstern,
+            Wellenbrecher,
+            OzeanPerle,
+            Titanic2
         };
 
-        List<SpielzeugMitSound> SpielzeugeMit = new List<SpielzeugMitSound>()
+        PrintShips();
+
+        void PrintShips()
         {
-            LaserSchwert,
-            ObiVanKenobi,
-        };
-
-        while (true)
-        {
-            foreach (var s in Spielzeuge)
+            while (true)
             {
-                Console.WriteLine($"Spielzeug: {s.Name}| " + $"Preis: {s.Price}");
-                Console.WriteLine();
+                foreach (Ship ship in ships) 
+                {
+                    Console.WriteLine(ship.Name + "\n"); 
+                }
+
+                Console.WriteLine("Which one do u want to Loot? Just enter the name... ");
+                string userInput = Console.ReadLine();
+
+                if (userInput == "no")
+                {
+                    break;
+                }
+
+                if (userInput == "")
+                {
+                    break;
+                }
+
+                var result = ships.Where(s => s.Name == userInput).ToList();
+
+                foreach (var s in result) 
+                {
+                    Console.WriteLine($"ShipsName: {s.Name}| " + $"ShipsWeight: {s.IsWorthIt()} \n");
+                }
+
             }
-
-            Console.WriteLine("Which one do u want? Just enter the name");
-            string userInput = Console.ReadLine();
-
-            Console.WriteLine();
-
-            if (userInput == "BabyYoda" || userInput == "Todesstern")
-            {
-                PrintSpielzeugOhneSound(userInput);
-            }
-
-            else if (userInput == "Laserschwert" || userInput == "Figur-Obi-Van-Kenobi")
-            {
-                PrintSpielzeugMitSound(userInput);
-            }
-
-            Console.WriteLine();
-            Console.WriteLine("Do u want to look at an other Toy");
-
-            userInput = Console.ReadLine();
-
-            if (userInput == "no")
-            {
-                break;
-            }
-        }
-
-        void PrintSpielzeugOhneSound(string spielzeugName)
-        {
-            var result = Spielzeuge.First(s => s.Name == spielzeugName);
-
-            Console.WriteLine($"Spielzeug: {result.Name}| " + $"Preis: {result.Price}| " + $"Farbe: {result.Farbe}| " + $"Hersteller: {result.Hersteller}");
-            Console.WriteLine();
-
-
-        }
-
-        void PrintSpielzeugMitSound(string nameSpielzeug)
-        {
-            var result = SpielzeugeMit.Last(s => s.Name == nameSpielzeug);
-
-            Console.WriteLine($"Spielzeug: {result.Name}| " + $"Preis: {result.Price}| " + $"Farbe: {result.Farbe}| " + $"Sound: {result.GetSound()}| " + $"Hersteller: {result.Hersteller}");
-            Console.WriteLine();
-
 
         }
     }
